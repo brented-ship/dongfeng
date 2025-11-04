@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DONGFENG Спецтехника 2024</title>
+  <style>
+    :root {
+      --bg-light: #f5f5f5;
+      --text-light: #222;
+      --card-light: #fff;
+      --bg-dark: #1a1a1a;
+      --text-dark: #f5f5f5;
+      --card-dark: #2a2a2a;
+      --accent: #007bff;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", Arial, sans-serif;
+      background: var(--bg-light);
+      color: var(--text-light);
+      transition: background 0.3s, color 0.3s;
+    }
+    body.dark {
+      background: var(--bg-dark);
+      color: var(--text-dark);
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 30px auto;
+      background: var(--card-light);
+      border-radius: 16px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+      overflow: hidden;
+      transition: background 0.3s;
+    }
+    body.dark .container {
+      background: var(--card-dark);
+    }
+
+    .slider {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+    }
+    .slides {
+      display: flex;
+      transition: transform 0.6s ease-in-out;
+    }
+    .slides img {
+      width: 100%;
+      height: 420px;
+      object-fit: cover;
+      flex-shrink: 0;
+      cursor: pointer;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    }
+
+    .btn-prev, .btn-next {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0, 0, 0, 0.4);
+      color: white;
+      border: none;
+      font-size: 28px;
+      padding: 10px 16px;
+      cursor: pointer;
+      border-radius: 50%;
+      transition: 0.3s;
+      z-index: 10;
+    }
+    .btn-prev:hover, .btn-next:hover {
+      background: rgba(0, 0, 0, 0.6);
+    }
+    .btn-prev { left: 10px; }
+    .btn-next { right: 10px; }
+
+    .content {
+      padding: 22px;
+    }
+    h1 {
+      font-size: 26px;
+      margin-top: 0;
+    }
+    .price {
+      color: green;
+      font-size: 22px;
+      margin: 12px 0 18px;
+    }
+    .button {
+      display: inline-block;
+      padding: 12px 20px;
+      background: var(--accent);
+      color: white;
+      text-decoration: none;
+      border-radius: 10px;
+      transition: 0.3s;
+    }
+    .button:hover {
+      background: #0056b3;
+    }
+
+    .whatsapp-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #25d366;
+      color: white;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      text-decoration: none;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      transition: 0.3s;
+      z-index: 999;
+    }
+    .whatsapp-btn:hover {
+      transform: scale(1.1);
+    }
+
+    .theme-toggle {
+      position: fixed;
+      top: 15px;
+      right: 20px;
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      z-index: 1000;
+    }
+
+    /* Модальное окно (увеличение фото) */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.9);
+      justify-content: center;
+      align-items: center;
+    }
+    .modal img {
+      max-width: 95%;
+      max-height: 90%;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+    }
+    .modal:active {
+      display: none;
+    }
+
+    @media (max-width: 700px) {
+      .slides img { height: 260px; }
+      h1 { font-size: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <button class="theme-toggle" onclick="toggleTheme()">🌞 / 🌙</button>
+
+  <div class="container">
+    <div class="slider">
+      <div class="slides" id="slides">
+        <img src="https://1wmgtjfxqf.ucarecd.net/1e94b84b-7091-4ffa-905e-33fd99709cf3/3690334dfcd547cca430d871d9f549ff.jpg" onclick="openModal(this.src)">
+        <img src="https://1wmgtjfxqf.ucarecd.net/812e8d15-223e-4851-bff0-057d87648efc/4672aa1bed224b33975e62a04bb54908.jpg" onclick="openModal(this.src)">
+        <img src="https://1wmgtjfxqf.ucarecd.net/889590b4-432d-47fb-96d1-9f617a031ecf/89c648383e4d46188b19c5d951457893.jpg" onclick="openModal(this.src)">
+        <img src="https://1wmgtjfxqf.ucarecd.net/3da7ed96-9511-4873-b279-088ea40d9f61/a1e8e65c480e4dc6857b9fc06216224c.jpg" onclick="openModal(this.src)">
+        <img src="https://1wmgtjfxqf.ucarecd.net/2f7a72b3-4db1-416e-a0e0-27296914bf2f/bbf2593045354c4a97f8c65f7e6eee40.jpg" onclick="openModal(this.src)">
+        <img src="https://1wmgtjfxqf.ucarecd.net/881e51a9-8973-4c1b-abad-72e1536e5268/146d6f6976154c2093b8f5e6ca3ca7f5.jpg" onclick="openModal(this.src)">
+        <img src="https://1wmgtjfxqf.ucarecd.net/0562ae19-ba2d-4db9-b615-07524126ca75/4c4d3e6c634b4d4d934efe5432be1b0b.jpg" onclick="openModal(this.src)">
+        <img src="https://1wmgtjfxqf.ucarecd.net/e347d096-3457-408a-8f7d-79504ad11b65/71b758a551c3480e881022e7ebf3b5db.jpg" onclick="openModal(this.src)">
+        <img src="https://1wmgtjfxqf.ucarecd.net/1f904984-25ff-4c43-8e65-5b93aea9bdff/d7f39ada42674092bdefa8d71946f6c6.jpg" onclick="openModal(this.src)">
+        <img src="https://1wmgtjfxqf.ucarecd.net/bee080c4-2342-4a59-ac10-b10f76600657/e16ed664c9b8460fa02fded159976310.jpg" onclick="openModal(this.src)">
+        <img src="https://1wmgtjfxqf.ucarecd.net/5de40455-461c-4c33-805e-e9ced991564e/photo_5210980844560912063_y.jpg" onclick="openModal(this.src)">
+      </div>
+
+      <button class="btn-prev" onclick="moveSlide(-1)">❮</button>
+      <button class="btn-next" onclick="moveSlide(1)">❯</button>
+    </div>
+
+    <div class="content">
+      <h1>DONGFENG Спецтехника 2024</h1>
+      <div class="price">от 4 800 000 ₽</div>
+
+      <p>Современные грузовые автомобили и спецтехника DONGFENG — идеальное решение для строительства и перевозок.</p>
+      <p>Мощные дизельные двигатели, надёжные шасси и комфортная кабина делают технику DONGFENG оптимальной для тяжёлых условий эксплуатации.</p>
+
+      <a href="https://wa.me/77053061566" class="button">Написать в WhatsApp</a>
+    </div>
+  </div>
+
+  <a href="https://wa.me/77053061566" class="whatsapp-btn" title="Связаться по WhatsApp">💬</a>
+
+  <div class="modal" id="modal" onclick="closeModal()">
+    <img id="modal-img" src="">
+  </div>
+
+  <script>
+    let index = 0;
+    const slides = document.getElementById('slides');
+    const total = slides.children.length;
+
+    function moveSlide(step) {
+      index = (index + step + total) % total;
+      slides.style.transform = `translateX(-${index * 100}%)`;
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle('dark');
+    }
+
+    function openModal(src) {
+      const modal = document.getElementById('modal');
+      const img = document.getElementById('modal-img');
+      img.src = src;
+      modal.style.display = 'flex';
+    }
+
+    function closeModal() {
+      document.getElementById('modal').style.display = 'none';
+    }
+  </script>
+</body>
+</html>
